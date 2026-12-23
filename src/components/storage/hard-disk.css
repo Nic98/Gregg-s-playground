@@ -1,0 +1,12 @@
+.hdd-diagram {
+  font-family: var(--font-sans);
+  font-size: 19px;
+  user-select: none;
+}
+
+@container (max-width: 540px) {
+  .hdd-diagram {
+    font-size: 22px;
+    letter-spacing: -0.04em;
+  }
+}

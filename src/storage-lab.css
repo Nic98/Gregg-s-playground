@@ -1,0 +1,551 @@
+.studio--storage .studio-workbench {
+  padding-bottom: 8px;
+}
+.storage-workspace {
+  max-width: 1576px;
+  margin: 0 auto;
+  position: relative;
+  padding: 12px 0;
+}
+.storage-tabs,
+.storage-tabs button,
+.storage-flow,
+.storage-bits,
+.storage-transport,
+.storage-transport > div,
+.storage-speed,
+.storage-device-heading,
+.storage-target,
+.storage-target label,
+.storage-power,
+.storage-inspect h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.storage-tabs {
+  gap: 4px;
+  width: fit-content;
+  padding: 4px;
+  background: white;
+  border-radius: 15px;
+  box-shadow: var(--shadow-soft);
+  margin-bottom: 12px;
+}
+.storage-tabs button {
+  border-radius: 11px;
+  cursor: pointer;
+  color: var(--ink-soft);
+  justify-content: center;
+  padding: 0 20px;
+  font-weight: 750;
+  font-size: 15px;
+  transition: background-color 140ms var(--ease-studio);
+}
+.studio--storage :is(button, select, .studio-back) {
+  min-height: 44px;
+  min-width: 44px;
+}
+.storage-tabs button[aria-selected='true'] {
+  background: var(--ink);
+  color: white;
+}
+.storage-tabs button[aria-selected='true'] svg {
+  color: var(--acid);
+}
+.storage-flow {
+  position: absolute;
+  top: 12px;
+  right: 0;
+  min-height: 52px;
+  gap: 16px;
+  padding: 0 8px;
+}
+.storage-bits,
+.storage-speed {
+  font-size: 14px;
+  font-weight: 750;
+  color: var(--ink-soft);
+}
+.storage-bits code {
+  display: grid;
+  grid-template-columns: repeat(4, 32px);
+  gap: 4px;
+}
+.storage-bits b {
+  text-align: center;
+  border-radius: 8px;
+  line-height: 36px;
+  font-size: 20px;
+  background: white;
+  color: var(--ink);
+}
+.storage-bits[data-complete='true'] b {
+  background: var(--acid);
+}
+.storage-bits b[data-selected='true'] {
+  background: var(--ink);
+  color: var(--acid);
+}
+.storage-match {
+  color: var(--acid-deep);
+}
+.storage-bench {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(340px, 32vw, 490px);
+  gap: 16px;
+}
+.storage-device {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: white;
+  background-color: #141914;
+  background-image: radial-gradient(circle, #caff9314 1px, transparent 1.2px);
+  background-size: 18px 18px;
+  border-radius: 22px;
+  padding: 12px 18px 16px;
+  min-height: clamp(424px, calc(100dvh - 272px), 750px);
+}
+.storage-device-heading {
+  min-height: 48px;
+  justify-content: space-between;
+  gap: 8px;
+}
+.storage-device-heading h2,
+.storage-inspect h2 {
+  font: 650 clamp(20px, 1.7vw, 26px)/1.15 var(--font-heading);
+  letter-spacing: -0.025em;
+}
+.storage-device-heading h2 {
+  margin-left: 4px;
+}
+.storage-target label,
+.storage-disc-type,
+.storage-power {
+  color: #d5dfd0;
+  font-size: 14px;
+  font-weight: 700;
+  gap: 8px;
+}
+.storage-workspace select {
+  border: 1px solid var(--line-strong);
+  padding: 0 10px;
+  border-radius: 10px;
+  font: 700 16px/1 var(--font-sans);
+  cursor: pointer;
+  background: var(--surface);
+  color: var(--ink);
+}
+.storage-target select {
+  padding: 0 5px;
+  background: #2c322b;
+  border-color: #82907d;
+  color: var(--acid);
+}
+.storage-target select:disabled {
+  opacity: 1;
+  color: #e6efde;
+  cursor: default;
+}
+.storage-power[data-powered='true'] span::before {
+  content: '';
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  background: var(--acid);
+  border-radius: 50%;
+  margin-right: 8px;
+}
+.storage-power[data-powered='false'] button {
+  background: var(--acid);
+  color: var(--ink);
+}
+.storage-figure {
+  flex: 1;
+  position: relative;
+  container-type: inline-size;
+  min-height: 280px;
+}
+.storage-figure > svg {
+  position: absolute;
+  inset: 0;
+}
+.storage-sidebar {
+  display: flex;
+  flex-direction: column;
+  border-radius: 22px;
+  background: var(--surface);
+  padding: 20px 22px;
+  box-shadow: var(--shadow-soft);
+}
+.storage-inspect {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+}
+.storage-inspect h2 {
+  font-size: 21px;
+}
+.storage-inspect h2 svg {
+  color: var(--violet);
+}
+.storage-closeup {
+  display: grid;
+  flex: 1;
+  align-items: center;
+  min-height: 160px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.storage-closeup > svg {
+  height: auto;
+  max-height: 260px;
+}
+.storage-instructions {
+  margin-top: 16px;
+  min-height: 158px;
+}
+.storage-progress {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+.storage-progress i {
+  height: 6px;
+  flex: 1;
+  background: var(--surface-subtle);
+  border-radius: 100px;
+  overflow: hidden;
+}
+.storage-progress span {
+  display: block;
+  height: 100%;
+  background: var(--violet);
+}
+.storage-instructions .studio-kicker {
+  color: #5447cc;
+}
+.storage-instructions h3 {
+  font: 650 clamp(24px, 2.15vw, 34px)/1.12 var(--font-heading);
+  letter-spacing: -0.035em;
+  margin: 6px 0;
+}
+.storage-instructions p {
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+.storage-transport {
+  background: white;
+  border-radius: 18px;
+  padding: 12px;
+  box-shadow: var(--shadow-soft);
+  justify-content: space-between;
+  margin-top: 14px;
+}
+.storage-transport button {
+  font-size: 15px;
+  font-weight: 750;
+  min-width: 102px;
+}
+.storage-play button:first-child {
+  min-width: 116px;
+}
+.storage-speed {
+  padding: 0 6px;
+}
+.studio--storage .studio-reference {
+  max-width: 1624px;
+  margin: 0 auto 40px;
+}
+.studio--storage .studio-reference summary {
+  color: var(--ink-soft);
+  font-size: 15px;
+}
+.studio--storage .studio-muted {
+  margin-top: 20px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .storage-tabs button[aria-selected='false']:hover {
+    background: var(--surface-subtle);
+  }
+  .storage-target select:enabled:hover {
+    border-color: var(--acid);
+  }
+}
+@media (min-width: 900px) {
+  .studio--storage .studio-workbench:fullscreen .storage-device {
+    min-height: calc(100dvh - 248px);
+  }
+}
+@media (max-height: 790px) and (min-width: 900px) {
+  .storage-sidebar {
+    padding: 16px 20px;
+  }
+  .storage-instructions {
+    min-height: 152px;
+  }
+  .storage-inspect {
+    gap: 8px;
+  }
+  .storage-device {
+    min-height: clamp(410px, calc(100dvh - 248px), 560px);
+  }
+}
+@media (max-width: 1040px) {
+  .storage-bench {
+    gap: 12px;
+  }
+  .storage-tabs button {
+    padding: 0 13px;
+  }
+  .storage-bits code {
+    grid-template-columns: repeat(4, 26px);
+  }
+  .storage-flow {
+    gap: 10px;
+    padding: 0;
+  }
+  .storage-device {
+    padding: 12px;
+  }
+  .storage-instructions p {
+    font-size: 15px;
+  }
+  .storage-target,
+  .storage-target label {
+    gap: 5px;
+  }
+}
+@media (max-width: 899px) {
+  .storage-workspace {
+    max-width: 760px;
+  }
+  .storage-tabs {
+    margin: 0 auto 8px;
+  }
+  .storage-flow {
+    position: static;
+    justify-content: center;
+    min-height: 40px;
+    margin: 0 0 8px;
+  }
+  .storage-bench {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .storage-device {
+    min-height: 0;
+  }
+  .storage-figure {
+    flex: none;
+    height: clamp(225px, 48vw, 340px);
+    min-height: 0;
+  }
+  .storage-sidebar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    padding: 16px;
+  }
+  .storage-instructions {
+    margin-top: 0;
+    align-self: center;
+    min-height: 0;
+  }
+  .storage-transport {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .storage-transport button {
+    padding: 0 10px;
+    min-width: 0;
+  }
+  .storage-speed span {
+    display: none;
+  }
+  .storage-play button:last-child span {
+    display: none;
+  }
+  .storage-play button:first-child {
+    min-width: 100px;
+  }
+  .storage-transport > div {
+    gap: 4px;
+  }
+  .studio--storage .studio-toolbar .studio-back {
+    display: flex;
+    justify-content: center;
+  }
+}
+@media (max-width: 639px) {
+  .studio--storage .studio-toolbar {
+    min-height: 56px;
+    gap: 4px;
+  }
+  .storage-workspace {
+    padding: 6px 0;
+  }
+  .storage-tabs {
+    width: 100%;
+    margin-bottom: 4px;
+  }
+  .storage-tabs button {
+    flex: 1;
+    white-space: nowrap;
+    padding: 0 6px;
+    gap: 6px;
+    font-size: 14px;
+  }
+  .storage-tabs button:last-child {
+    flex: 1.5;
+  }
+  .storage-bits {
+    font-size: 13px;
+    gap: 5px;
+  }
+  .storage-bits code {
+    grid-template-columns: repeat(4, clamp(19px, 5.8vw, 25px));
+    gap: 2px;
+  }
+  .storage-bits b {
+    font-size: 16px;
+    line-height: 28px;
+    border-radius: 6px;
+  }
+  .storage-flow {
+    gap: 6px;
+    margin-bottom: 4px;
+  }
+  .storage-flow > svg {
+    width: 18px;
+  }
+  .storage-match {
+    display: none;
+  }
+  .storage-bench {
+    gap: 8px;
+  }
+  .storage-device {
+    padding: 6px 8px 10px;
+    border-radius: 16px;
+    gap: 0;
+  }
+  .storage-device-heading {
+    min-height: 44px;
+  }
+  .storage-device-heading h2 {
+    font-size: 17px;
+    line-height: 1.05;
+  }
+  .storage-target label,
+  .storage-disc-type,
+  .storage-power {
+    font-size: 13px;
+  }
+  .storage-power button {
+    padding: 0 8px;
+  }
+  .storage-target select {
+    font-size: 15px;
+    padding: 0 3px;
+  }
+  .storage-figure {
+    height: clamp(172px, 51vw, 280px);
+  }
+  .storage-sidebar {
+    display: flex;
+    gap: 8px;
+    border-radius: 16px;
+    padding: 10px 14px 12px;
+  }
+  .storage-inspect {
+    gap: 4px;
+  }
+  .storage-inspect h2 {
+    font-size: 17px;
+    gap: 6px;
+  }
+  .storage-closeup {
+    min-height: 0;
+  }
+  .storage-closeup > svg {
+    max-height: clamp(146px, 40vw, 185px);
+  }
+  .storage-instructions {
+    width: 100%;
+  }
+  .storage-progress {
+    margin-bottom: 6px;
+  }
+  .storage-progress i {
+    height: 4px;
+  }
+  .storage-instructions .studio-kicker {
+    float: right;
+    font-size: 12px;
+    letter-spacing: 0.01em;
+    line-height: 24px;
+    margin-left: 4px;
+  }
+  .storage-instructions h3 {
+    font-size: 20px;
+    margin: 0 0 4px;
+  }
+  .storage-instructions p {
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  .storage-transport {
+    margin-top: 8px;
+    padding: 8px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 6px;
+  }
+  .storage-transport .storage-play {
+    grid-column: 1/-1;
+    grid-row: 1;
+  }
+  .storage-transport button {
+    flex: 1;
+    padding: 0 6px;
+    gap: 5px;
+    font-size: 14px;
+  }
+  .storage-play button:first-child {
+    min-width: 0;
+  }
+  .storage-play button:last-child {
+    flex: none;
+    min-width: 44px;
+  }
+  .storage-speed {
+    padding: 0;
+  }
+  .storage-speed select {
+    padding: 0 6px;
+  }
+}
+@media (max-width: 369px) {
+  .storage-tabs button svg,
+  .storage-power button svg {
+    display: none;
+  }
+  .storage-bits {
+    font-size: 12px;
+  }
+  .storage-target label {
+    gap: 2px;
+  }
+  .storage-workspace select {
+    padding: 0 2px;
+  }
+  .storage-device-heading h2 {
+    font-size: 16px;
+  }
+  .storage-instructions .studio-kicker {
+    float: none;
+    line-height: 18px;
+  }
+}

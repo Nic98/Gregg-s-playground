@@ -26,11 +26,12 @@ export function StudioLayout({
     | 'files'
     | 'memory'
     | 'transmission'
+    | 'storage'
     | 'packet-switching';
   children: ReactNode;
   reference: ReactNode;
   showSettings?: boolean;
-  sectionId?: '1.1' | '1.2' | '1.3' | '2.1';
+  sectionId?: '1.1' | '1.2' | '1.3' | '2.1' | '3.3';
   collapseReference?: boolean;
   referenceTitle?: string;
 }) {

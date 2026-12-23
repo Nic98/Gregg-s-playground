@@ -1,0 +1,64 @@
+.ssd-cross-section {
+  font: 700 18px var(--font-sans);
+}
+
+.ssd-cells {
+  display: grid;
+  align-content: center;
+  width: 100%;
+  height: 100%;
+  gap: 10px;
+}
+
+.ssd-cells__choices {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.ssd-cells__choices button {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 6px;
+  padding: 8px 2px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.2;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ssd-cells__choices svg {
+  width: min(48px, 90%);
+}
+
+.ssd-cells__choices strong {
+  font:
+    700 22px / 1 ui-monospace,
+    monospace;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ssd-cells__choices button:hover {
+    border-color: var(--ink-soft);
+  }
+}
+
+.ssd-cells__choices button[aria-pressed='true'] {
+  background: var(--acid-soft);
+  border-color: var(--ink);
+}
+
+.ssd-cells__key {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-evenly;
+  gap: 4px;
+  color: var(--ink-soft);
+  font-size: 14px;
+  font-weight: 700;
+}

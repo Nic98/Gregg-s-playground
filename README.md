@@ -58,6 +58,12 @@ Use **Next step** to animate one stage, **Play all** for the whole journey, or p
 
 This is a simplified syllabus packet model, not an implementation of IP or TCP. End systems split/check/reassemble; routers forward packets along available routes. The trailer contains an ASCII byte-sum checksum modulo 256, not CRC. Retransmission illustrates a reliable-delivery mechanism associated with Topic 2.2; packet switching alone does not guarantee it. Timings and timeout are illustrative. No new dependencies or test suites were added.
 
+## Storage Lab
+
+Topic 3.3, _Data storage_, has three entry points into one lab. Write and read `1010` on a magnetic hard disk, a floating-gate SSD and a recordable optical disc. Select a track and sector, cut power to the flash cells, or follow the laser and reflection sensor. The animations illustrate mechanisms, so their durations cannot be used to compare device speeds.
+
+Use **Next step** to stop after each action or **Play all** for a complete write and read. The SSD sequence includes a power cycle. Changing tabs pauses the previous device and keeps its progress until you leave the lab or reload the page.
+
 ## Run locally
 
 Requirements: Node.js 22.13 or later and npm.
@@ -102,6 +108,10 @@ The site uses hash routing so every activity works on static GitHub Pages hostin
 - `#/topics/2-data-transmission/2-1-types-and-methods` — Topic 2.1
 - `#/topics/2-data-transmission/2-1-types-and-methods/transmission-lab` — Transmission Lab
 - `#/topics/2-data-transmission/2-1-types-and-methods/packet-switching-lab` — Packet Switching Lab
+- `#/topics/3-hardware/3-3-data-storage` — Topic 3.3
+- `#/topics/3-hardware/3-3-data-storage/storage-lab?device=hdd` — Hard disk drive
+- `#/topics/3-hardware/3-3-data-storage/storage-lab?device=ssd` — Solid-state drive
+- `#/topics/3-hardware/3-3-data-storage/storage-lab?device=optical` — Optical disc
 
 ## Teaching sound with a blind comparison
 

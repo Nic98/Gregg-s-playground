@@ -37,6 +37,35 @@ export const transmissionSectionRoute =
   '/topics/2-data-transmission/2-1-types-and-methods';
 export const transmissionLabRoute = `${transmissionSectionRoute}/transmission-lab`;
 export const packetSwitchingLabRoute = `${transmissionSectionRoute}/packet-switching-lab`;
+export const hardwareStorageRoute = '/topics/3-hardware/3-3-data-storage';
+export const storageLabRoute = `${hardwareStorageRoute}/storage-lab`;
+
+export const storageDevices = [
+  {
+    id: 'hdd',
+    title: 'Hard disk drive',
+    label: 'HDD',
+    medium: 'Magnetic',
+    description:
+      'Choose a track and sector. Watch the head find the right spot on a spinning platter.',
+  },
+  {
+    id: 'ssd',
+    title: 'Solid-state drive',
+    label: 'SSD',
+    medium: 'Solid-state',
+    description:
+      'Follow electrons into a floating gate. Switch off the power and see what stays.',
+  },
+  {
+    id: 'optical',
+    title: 'Optical disc',
+    label: 'Optical disc',
+    medium: 'Optical',
+    description:
+      'Trace a spiral with a laser. Follow the reflected light back to the sensor.',
+  },
+] as const;
 
 export interface StudioDemo {
   id:
@@ -198,6 +227,15 @@ export const allDemos = [
   ...studioDemos,
   ...storageDemos,
   ...transmissionDemos,
+  {
+    id: 'storage',
+    title: 'Storage Lab',
+    category: 'Data storage',
+    status: 'live',
+    route: storageLabRoute,
+    description: 'Write and read the same four bits on three storage media.',
+    concepts: storageDevices.map((device) => device.medium),
+  },
 ];
 
 export const syllabus: SyllabusTopic[] = [
@@ -248,7 +286,12 @@ export const syllabus: SyllabusTopic[] = [
     sections: [
       { id: '3.1', title: 'Computer architecture', status: 'coming-soon' },
       { id: '3.2', title: 'Input and output devices', status: 'coming-soon' },
-      { id: '3.3', title: 'Data storage', status: 'coming-soon' },
+      {
+        id: '3.3',
+        title: 'Data storage',
+        status: 'live',
+        route: hardwareStorageRoute,
+      },
       { id: '3.4', title: 'Network hardware', status: 'coming-soon' },
     ],
   },

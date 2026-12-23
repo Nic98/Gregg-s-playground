@@ -22,6 +22,8 @@ import {
   transmissionSectionRoute,
   transmissionLabRoute,
   packetSwitchingLabRoute,
+  hardwareStorageRoute,
+  storageLabRoute,
 } from '@/src/data/syllabus';
 import { TextStudioPage } from '@/src/pages/TextStudioPage';
 import { SoundStudioPage } from '@/src/pages/SoundStudioPage';
@@ -60,6 +62,11 @@ const PacketSwitchingLabPage = lazy(() =>
   })),
 );
 
+const HardwareStoragePage = lazy(
+  () => import('@/src/pages/HardwareStoragePage'),
+);
+const StorageLabPage = lazy(() => import('@/src/pages/StorageLabPage'));
+
 function App() {
   return (
     <Routes>
@@ -67,6 +74,34 @@ function App() {
         <Route index element={<HomePage />} />
         <Route path={sectionRoute} element={<SectionPage />} />
         <Route path={storageSectionRoute} element={<StorageSectionPage />} />
+        <Route
+          path={hardwareStorageRoute}
+          element={
+            <Suspense
+              fallback={
+                <output className="page-wrap block">
+                  Opening Data storage…
+                </output>
+              }
+            >
+              <HardwareStoragePage />
+            </Suspense>
+          }
+        />
+        <Route
+          path={storageLabRoute}
+          element={
+            <Suspense
+              fallback={
+                <output className="page-wrap block">
+                  Opening Storage Lab…
+                </output>
+              }
+            >
+              <StorageLabPage />
+            </Suspense>
+          }
+        />
         <Route
           path={transmissionSectionRoute}
           element={<TransmissionSectionPage />}
